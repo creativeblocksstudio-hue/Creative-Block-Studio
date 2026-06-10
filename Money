@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charles' Money Cycle Plan · Creative Blocks Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f11;
+      --surface: #1a1a2e;
+      --surface2: #16213e;
+      --border: #2d3748;
+      --blue: #2563eb;
+      --blue-light: #60a5fa;
+      --blue-muted: #93c5fd;
+      --text: #e5e5e5;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --red: #ef4444;
+      --orange: #f97316;
+      --green: #16a34a;
+      --green-bright: #4ade80;
+      --yellow: #eab308;
+      --purple: #a855f7;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 32px 24px 24px;
+      border-bottom: 1px solid #1e3a5f;
+    }
+    .header-inner { max-width: 680px; margin: 0 auto; }
+    .studio-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--blue-light);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .header p { font-size: 14px; color: var(--text-muted); }
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .skill-tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: #1e3a5f;
+      color: var(--blue-muted);
+      border: 1px solid #2563eb44;
+    }
+
+    /* ── TABS ── */
+    .tabs-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .tabs-row {
+      display: flex;
+      gap: 4px;
+      padding: 16px 0 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-row::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* ── PANELS ── */
+    .panel { padding-top: 20px; display: none; }
+    .panel.active { display: block; }
+    .panel-intro {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .card-action { font-size: 13px; font-weight: 600; color: #e2e8f0; flex: 1; line-height: 1.4; }
+    .card-income { font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .card-skill { font-size: 11px; color: var(--blue-light); margin-bottom: 4px; }
+    .card-note { font-size: 12px; color: var(--text-dim); font-style: italic; }
+
+    /* ── PHASE HEADER ── */
+    .phase-block { margin-bottom: 24px; }
+    .phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .phase-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .phase-label { font-size: 14px; font-weight: 600; color: var(--text); }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight-box {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+    .highlight-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .highlight-body { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .highlight-body strong { color: #e2e8f0; }
+
+    /* ── BUDGET TAB ── */
+    .input-label { font-size: 12px; color: var(--text-dim); display: block; margin-bottom: 6px; }
+    .income-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-family: inherit;
+      margin-bottom: 20px;
+      transition: border-color 0.15s;
+    }
+    .income-input:focus { outline: none; border-color: var(--blue); }
+    .budget-card {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .budget-top { display: flex; justify-content: space-between; margin-bottom: 6px; align-items: center; }
+    .budget-label { font-size: 14px; font-weight: 700; }
+    .budget-amount { font-size: 18px; font-weight: 800; color: var(--text); }
+    .progress-track { height: 6px; background: var(--bg); border-radius: 4px; margin-bottom: 8px; }
+    .progress-bar { height: 6px; border-radius: 4px; opacity: 0.75; }
+    .budget-desc { font-size: 12px; color: var(--text-dim); }
+    .survival-row { font-size: 13px; color: #e2e8f0; padding: 7px 0; border-bottom: 1px solid #1e293b; }
+    .survival-row:last-child { border-bottom: none; }
+
+    /* ── LOANS TAB ── */
+    .loan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .loan-number {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; color: #fff; flex-shrink: 0;
+    }
+    .loan-name { font-size: 14px; font-weight: 700; color: #e2e8f0; margin-bottom: 3px; }
+    .loan-note { font-size: 12px; color: var(--text-dim); }
+
+    /* ── HABITS TAB ── */
+    .habit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .habit-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .habit-icon { font-size: 18px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+    .habit-bad-label { font-size: 11px; color: var(--red); font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
+    .habit-bad-text { font-size: 13px; color: var(--text-muted); }
+    .habit-fix-wrap { border-top: 1px solid #1e293b; padding-top: 10px; padding-left: 28px; }
+    .habit-fix-label { font-size: 11px; color: var(--green-bright); font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
+    .habit-fix-text { font-size: 13px; color: #e2e8f0; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    .footer {
+      max-width: 680px;
+      margin: 40px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .header { padding: 24px 16px 20px; }
+      .tabs-wrapper { padding: 0 12px; }
+      .tab-btn { font-size: 12px; padding: 7px 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="studio-label">Creative Blocks Studio</div>
+    <h1>Charles' Money Cycle Plan</h1>
+    <p>2026–2029 · Built around your actual skills</p>
+    <div class="skills-row">
+      <span class="skill-tag">GoHighLevel CRM</span>
+      <span class="skill-tag">AI Workflows</span>
+      <span class="skill-tag">Graphic Design</span>
+      <span class="skill-tag">Video Editing</span>
+      <span class="skill-tag">Branding</span>
+      <span class="skill-tag">Shopify</span>
+      <span class="skill-tag">Motion Graphics</span>
+      <span class="skill-tag">Prompt Engineering</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs-row">
+    <button class="tab-btn active" onclick="switchTab('income')">💼 Income Plan</button>
+    <button class="tab-btn" onclick="switchTab('budget')">📊 Budget Calc</button>
+    <button class="tab-btn" onclick="switchTab('loans')">💳 Loan Priority</button>
+    <button class="tab-btn" onclick="switchTab('habits')">🧠 Fix Habits</button>
+  </div>
+
+  <!-- ── INCOME PANEL ── -->
+  <div id="panel-income" class="panel active">
+    <p class="panel-intro">Based on your 3+ years of design, video, branding, and GoHighLevel experience — here's your fastest path from zero to stable income.</p>
+
+    <!-- NOW -->
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-badge" style="background:#ef4444;">NOW</span>
+        <span class="phase-label">This Week</span>
+      </div>
+      <div class="card" style="border-color:#ef444433;">
+        <div class="card-top">
+          <span class="card-action">Offer social media posts / logo tweaks on Facebook Groups, OLX, or Fiverr</span>
+          <span class="card-income" style="color:#ef4444;">₱300–₱1,500/project</span>
+        </div>
+        <div class="card-skill">Skill: Graphic Design / Canva</div>
+        <div class="card-note">💡 Zero startup cost. Use Canva free tier.</div>
+      </div>
+      <div class="card" style="border-color:#ef444433;">
+        <div class="card-top">
+          <span class="card-action">Short-form reels editing for local businesses or content creators</span>
+          <span class="card-income" style="color:#ef4444;">₱500–₱2,000/video</span>
+        </div>
+        <div class="card-skill">Skill: Video Editing</div>
+        <div class="card-note">💡 Post in FB groups: "Looking for video editor"</div>
+      </div>
+      <div class="card" style="border-color:#ef444433;">
+        <div class="card-top">
+          <span class="card-action">Sell AI-generated digital art or pet portraits (your past experience!)</span>
+          <span class="card-income" style="color:#ef4444;">₱200–₱800/piece</span>
+        </div>
+        <div class="card-skill">Skill: Prompt Engineering / AI</div>
+        <div class="card-note">💡 Revive Grillmeat Pet Portrait service via social media</div>
+      </div>
+    </div>
+
+    <!-- SOON -->
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-badge" style="background:#f97316;">SOON</span>
+        <span class="phase-label">Next 2–4 Weeks</span>
+      </div>
+      <div class="card" style="border-color:#f9731633;">
+        <div class="card-top">
+          <span class="card-action">Brand starter pack (logo + 3 social templates + color guide)</span>
+          <span class="card-income" style="color:#f97316;">₱1,500–₱5,000/package</span>
+        </div>
+        <div class="card-skill">Skill: Branding + Design</div>
+        <div class="card-note">💡 Target small local businesses: salons, food stalls, clinics</div>
+      </div>
+      <div class="card" style="border-color:#f9731633;">
+        <div class="card-top">
+          <span class="card-action">Help small sellers set up or fix their Shopify store</span>
+          <span class="card-income" style="color:#f97316;">₱2,000–₱8,000/setup</span>
+        </div>
+        <div class="card-skill">Skill: Shopify</div>
+        <div class="card-note">💡 Direct your past e-commerce experience into freelance work</div>
+      </div>
+      <div class="card" style="border-color:#f9731633;">
+        <div class="card-top">
+          <span class="card-action">Monthly content package (12–20 posts) for a local business</span>
+          <span class="card-income" style="color:#f97316;">₱3,000–₱8,000/month</span>
+        </div>
+        <div class="card-skill">Skill: Social Media Content</div>
+        <div class="card-note">💡 Recurring income — best for loan payments</div>
+      </div>
+    </div>
+
+    <!-- GROW -->
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-badge" style="background:#16a34a;">GROW</span>
+        <span class="phase-label">1–3 Months</span>
+      </div>
+      <div class="card" style="border-color:#16a34a33;">
+        <div class="card-top">
+          <span class="card-action">Sell full brand + automation systems to local service businesses</span>
+          <span class="card-income" style="color:#16a34a;">₱15,000–₱50,000/project</span>
+        </div>
+        <div class="card-skill">Skill: GoHighLevel CRM</div>
+        <div class="card-note">💡 Like your SmileCraft project — this is your highest value skill</div>
+      </div>
+      <div class="card" style="border-color:#16a34a33;">
+        <div class="card-top">
+          <span class="card-action">Offer monthly GHL retainer (maintain automations, update funnels)</span>
+          <span class="card-income" style="color:#16a34a;">₱5,000–₱15,000/month</span>
+        </div>
+        <div class="card-skill">Skill: AI Workflows + CRM</div>
+        <div class="card-note">💡 Best long-term recurring income strategy</div>
+      </div>
+      <div class="card" style="border-color:#16a34a33;">
+        <div class="card-top">
+          <span class="card-action">Build "Creative Blocks Studio" as a proper freelance brand/agency</span>
+          <span class="card-income" style="color:#16a34a;">₱20,000+/month</span>
+        </div>
+        <div class="card-skill">Skill: All Skills</div>
+        <div class="card-note">💡 You already have the name — package your services professionally</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="border:1px solid #2563eb44;">
+      <div class="highlight-title" style="color:var(--blue-light);">🎯 Your Highest-Value Asset</div>
+      <p class="highlight-body">Your <strong>GoHighLevel + Branding combo</strong> is rare in the Philippines. Most designers can't do automation. Most VAs can't do branding. <strong>You can do both.</strong> This is your niche — own it.</p>
+    </div>
+  </div>
+
+  <!-- ── BUDGET PANEL ── -->
+  <div id="panel-budget" class="panel">
+    <p class="panel-intro">Enter your income to see your 70/20/10 split:</p>
+
+    <label class="input-label">Monthly Income (₱)</label>
+    <input class="income-input" type="number" id="incomeInput" placeholder="e.g. 15000" oninput="calcBudget()" />
+
+    <div id="budget-results" style="display:none; margin-bottom:24px;">
+      <div class="budget-card" style="border:1px solid #3b82f633;">
+        <div class="budget-top">
+          <span class="budget-label" style="color:#3b82f6;">Needs — 70%</span>
+          <span class="budget-amount" id="needs-amt">₱0</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" style="width:70%;background:#3b82f6;"></div></div>
+        <div class="budget-desc">Food, bills, loan payments, utilities</div>
+      </div>
+      <div class="budget-card" style="border:1px solid #a855f733;">
+        <div class="budget-top">
+          <span class="budget-label" style="color:#a855f7;">Wants — 20%</span>
+          <span class="budget-amount" id="wants-amt">₱0</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" style="width:20%;background:#a855f7;"></div></div>
+        <div class="budget-desc">Coffee, extras, leisure — ZERO until loans cleared</div>
+      </div>
+      <div class="budget-card" style="border:1px solid #16a34a33;">
+        <div class="budget-top">
+          <span class="budget-label" style="color:#16a34a;">Savings — 10%</span>
+          <span class="budget-amount" id="savings-amt">₱0</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" style="width:10%;background:#16a34a;"></div></div>
+        <div class="budget-desc">Even ₱100 matters — build the habit</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="border:1px solid #f9731633;">
+      <div class="highlight-title" style="color:var(--orange);">⚠️ No Income Mode</div>
+      <p class="highlight-body" style="margin-bottom:10px;">Wala pang income? Use this survival order:</p>
+      <div class="survival-row">1st – Minimum loan payments (ALL of them)</div>
+      <div class="survival-row">2nd – Food basics only (no extras)</div>
+      <div class="survival-row">3rd – Electricity + WiFi (need for work)</div>
+      <div class="survival-row">4th – Everything else waits</div>
+    </div>
+  </div>
+
+  <!-- ── LOANS PANEL ── -->
+  <div id="panel-loans" class="panel">
+    <p class="panel-intro">Attack your loans in this order. Always pay minimums on all — then put any extra cash on Priority 1 first.</p>
+
+    <div class="loan-card">
+      <div class="loan-number" style="background:#ef4444;">1</div>
+      <div>
+        <div class="loan-name">Home Credit</div>
+        <div class="loan-note">High monthly fees — pay first</div>
+      </div>
+    </div>
+    <div class="loan-card">
+      <div class="loan-number" style="background:#f97316;">2</div>
+      <div>
+        <div class="loan-name">Atome</div>
+        <div class="loan-note">Installment-based — keep current</div>
+      </div>
+    </div>
+    <div class="loan-card">
+      <div class="loan-number" style="background:#eab308;">3</div>
+      <div>
+        <div class="loan-name">Cash Express</div>
+        <div class="loan-note">High interest — attack fast</div>
+      </div>
+    </div>
+    <div class="loan-card">
+      <div class="loan-number" style="background:#22c55e;">4</div>
+      <div>
+        <div class="loan-name">GCredit / Maya</div>
+        <div class="loan-note">Pay minimums for now</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="border:1px solid #16a34a33; margin-top:16px;">
+      <div class="highlight-title" style="color:var(--green-bright);">💡 Loan Payoff Tip</div>
+      <p class="highlight-body">One ₱2,000 design project can cover a full minimum payment. Your goal is: <strong>1 freelance project per week</strong> to stop your loans from growing. That's your first milestone.</p>
+    </div>
+  </div>
+
+  <!-- ── HABITS PANEL ── -->
+  <div id="panel-habits" class="panel">
+    <p class="panel-intro">These are the specific habits holding you back — with exact fixes for your situation.</p>
+
+    <div class="habit-card">
+      <div class="habit-top">
+        <span class="habit-icon">⚠️</span>
+        <div>
+          <div class="habit-bad-label">BAD HABIT</div>
+          <div class="habit-bad-text">Spending on wants before loans</div>
+        </div>
+      </div>
+      <div class="habit-fix-wrap">
+        <div class="habit-fix-label">FIX</div>
+        <div class="habit-fix-text">Pay Cash Express / Home Credit FIRST, every single time</div>
+      </div>
+    </div>
+
+    <div class="habit-card">
+      <div class="habit-top">
+        <span class="habit-icon">☕</span>
+        <div>
+          <div class="habit-bad-label">BAD HABIT</div>
+          <div class="habit-bad-text">Buying extra coffee / food outside</div>
+        </div>
+      </div>
+      <div class="habit-fix-wrap">
+        <div class="habit-fix-label">FIX</div>
+        <div class="habit-fix-text">Home coffee only. Cook at home. Save ₱1,000–2,000/month.</div>
+      </div>
+    </div>
+
+    <div class="habit-card">
+      <div class="habit-top">
+        <span class="habit-icon">📉</span>
+        <div>
+          <div class="habit-bad-label">BAD HABIT</div>
+          <div class="habit-bad-text">Paying minimums on high-interest loans</div>
+        </div>
+      </div>
+      <div class="habit-fix-wrap">
+        <div class="habit-fix-label">FIX</div>
+        <div class="habit-fix-text">Add even ₱100–₱200 extra on Cash Express each payment</div>
+      </div>
+    </div>
+
+    <div class="habit-card">
+      <div class="habit-top">
+        <span class="habit-icon">🔄</span>
+        <div>
+          <div class="habit-bad-label">BAD HABIT</div>
+          <div class="habit-bad-text">No income = full stop on plan</div>
+        </div>
+      </div>
+      <div class="habit-fix-wrap">
+        <div class="habit-fix-label">FIX</div>
+        <div class="habit-fix-text">Even ₱300/day freelance gig covers food + minimum payments</div>
+      </div>
+    </div>
+
+    <div class="habit-card">
+      <div class="habit-top">
+        <span class="habit-icon">🚫</span>
+        <div>
+          <div class="habit-bad-label">BAD HABIT</div>
+          <div class="habit-bad-text">Borrowing more to pay existing loans</div>
+        </div>
+      </div>
+      <div class="habit-fix-wrap">
+        <div class="habit-fix-label">FIX</div>
+        <div class="habit-fix-text">Never. Sell unused items first, offer a freelance service instead.</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="background:linear-gradient(135deg,#1e3a5f,#1a1a2e); border:1px solid #2563eb44; margin-top:8px;">
+      <div class="highlight-title" style="color:var(--blue-light);">🚀 Your First Goal</div>
+      <p class="highlight-body">Hindi kailangan ng perfect budget plan. Kailangan mo ng <strong>₱300–₱500/day</strong> from any freelance gig using your skills. That covers food + loan minimums. Everything else builds from there.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Charles William L. Cristal · Creative Blocks Studio · 2026–2029</p>
+</div>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      const ids = ['income','budget','loans','habits'];
+      btn.classList.toggle('active', ids[i] === id);
+    });
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+
+  function calcBudget() {
+    const raw = parseFloat(document.getElementById('incomeInput').value) || 0;
+    const results = document.getElementById('budget-results');
+    if (raw <= 0) { results.style.display = 'none'; return; }
+    results.style.display = 'block';
+    const fmt = n => '₱' + Math.round(n).toLocaleString('en-PH');
+    document.getElementById('needs-amt').textContent = fmt(raw * 0.7);
+    document.getElementById('wants-amt').textContent = fmt(raw * 0.2);
+    document.getElementById('savings-amt').textContent = fmt(raw * 0.1);
+  }
+</script>
+</body>
+</html>
+
